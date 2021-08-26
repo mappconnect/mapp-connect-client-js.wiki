@@ -24,11 +24,11 @@ For testing connectivity and authentication
 
 Example response:
 
-`{`
-    `"ping": true,`
-    `"integrationId": "47291122-e5bb-4865-a107-a68ec9957325",`
-    `"timestamp": 1555054882877`
-`}`
+{
+    "ping": true,
+    "integrationId": "47291122-e5bb-4865-a107-a68ec9957325",
+    "timestamp": 1555054882877
+}
 
 ## CONNECT
 POST/<INTEGRATION ID>/connect
@@ -36,12 +36,12 @@ For setting config params and changing status to 'Connected'
 
 Example request:
 
-`{`
-   `"params":{`
-      `"magentourl":"www.supermagento.pl",`
-      `"someconfigparam":"42"`
-   `}`
-`}`
+`{
+   "params":{
+      "magentourl":"www.supermagento.pl",
+      "someconfigparam":"42"
+   }
+}`
 
 Response: HTTP status code
 
@@ -51,14 +51,14 @@ Response: HTTP status code
 POST /integration/<INTEGRATION ID>/event{?subtype=<subtypeName>}
 Request body can contain any JSON object. Example event that is sent to Kafka:
 
-`{ `
-   `"id":"6d329d9b-201a-4188-a429-7e45d9a674a8",`
-   `"timestamp":1555401662153,`
-   `"integrationId":"47291122-e5bb-4865-a107-a68ec9957325",`
-   `"type":"Import",`
-   `"subtype":"xx",`
-   `"data":"{\n   \"params\":{\n      \"first\":\"firstval\",\n      \"second\":\"secondval\"\n   }\n}"`
-`}`
+`{ 
+   "id":"6d329d9b-201a-4188-a429-7e45d9a674a8",
+   "timestamp":1555401662153,
+   "integrationId":"47291122-e5bb-4865-a107-a68ec9957325",
+   "type":"Import",
+   "subtype":"xx",
+   "data":"{\n   \"params\":{\n      \"first\":\"firstval\",\n      \"second\":\"secondval\"\n   }\n}"
+}`
 
 Response: HTTP status code
 
@@ -78,23 +78,23 @@ Response: HTTP status code
 POST /integration/<INTEGRATION ID>/event?subtype=user
 Request body can contain any JSON object. Example event that is sent to Kafka:
 
-`{ `
-   `"id":"6d329d9b-201a-4188-a429-7e45d9a674a8",`
-   `"timestamp":1555401662153,`
-   `"integrationId":"47291122-e5bb-4865-a107-a68ec9957325",`
-   `"type":"Import",`
-   `"subtype":"user",`
-   `"data":"{`
-           `"email":"user@mapp.com", `
-           `"group":"2324333335", `
-           `"params":"{`
-                      `"first":"firstval",`
-                      `"second":"secondval"   `
-                     `}"`
+`{ 
+   "id":"6d329d9b-201a-4188-a429-7e45d9a674a8",
+   "timestamp":1555401662153,
+   "integrationId":"47291122-e5bb-4865-a107-a68ec9957325",
+   "type":"Import",
+   "subtype":"user",
+   "data":"{
+           "email":"user@mapp.com", 
+           "group":"2324333335", 
+           "params":"{
+                      "first":"firstval",
+                      "second":"secondval"   
+                     }"
 
-            `}",`
+            }",
 
-`}`
+}`
 
 Response: HTTP status code
 
@@ -105,17 +105,18 @@ FLAG: 'delete'
 
 Request body can contain any JSON object. Example event that is sent to Kafka:
 
-`{ `
-   `"id":"6d329d9b-201a-4188-a429-7e45d9a674a8",`
-   `"timestamp":1555401662153,`
-   `"integrationId":"47291122-e5bb-4865-a107-a68ec9957325",`
-   `"type":"Import",`
-   `"subtype":"user",`
-   `"data":"{`
-           `"email":"user@mapp.com", `
-           `"group":"2324333335", `
-           `"delete":"true"`
-`}`
+`{ 
+   "id":"6d329d9b-201a-4188-a429-7e45d9a674a8",
+   "timestamp":1555401662153,
+   "integrationId":"47291122-e5bb-4865-a107-a68ec9957325",
+   "type":"Import",
+   "subtype":"user",
+   "data":"{
+           "email":"user@mapp.com", 
+           "group":"2324333335", 
+           "delete":"true"
+		   }
+}`
 
 Response: HTTP status code
 
@@ -125,19 +126,19 @@ Response: HTTP status code
 POST /integration/<INTEGRATION ID>/event?subtype=sms
 Request body can contain any JSON object.  MessageId it's an ID of the prepared message. Either 'email', 'recipientMobileNumber' or 'recipientId' can be used as an identifier. Example event that is sent to Kafka:
 
-`{`
+`{
  
-   `"id":"6d329d9b-201a-4188-a429-7e45d9a674a8",`
-   `"timestamp":1555401662153,`
-   `"integrationId":"47291122-e5bb-4865-a107-a68ec9957325",`
-   `"type":"Import",`
-   `"subtype":"sms",`
-   `"data":"{`
-           `"recipientMobileNumber":"+48666777888", `
-           `"messageId":"2324333335", `
-           `"param1":"param 1 value"`
+   "id":"6d329d9b-201a-4188-a429-7e45d9a674a8",
+   "timestamp":1555401662153,
+   "integrationId":"47291122-e5bb-4865-a107-a68ec9957325",
+   "type":"Import",
+   "subtype":"sms",
+   "data":"{
+           "recipientMobileNumber":"+48666777888", 
+           "messageId":"2324333335", 
+           "param1":"param 1 value"
  
-`}`
+}`
 
 Response: HTTP status code
 
@@ -151,25 +152,25 @@ Example payload that the API can accept:
 POST /integration/<INTEGRATION ID>/event?subtype=push
 Request body can contain any JSON object, 'pushMessageId' is an ID of push message template (not the campaign), 'mobileAppId' refers to the app that should be used, 'email' is used as user identifier. Example event that is sent to Kafka:
 
-`{`
+`{
  
-   `"id":"6d329d9b-201a-4188-a429-7e45d9a674a8",`
-   `"timestamp":1555401662153,`
-   `"integrationId":"47291122-e5bb-4865-a107-a68ec9957325",`
-   `"type":"Import",`
-   `"subtype":"push",`
-   `"data":"{`
-           `"email":"andrzej.wuda@xx.xx", `
-           `"pushMessageId":"1234",`
-           `"mobileAppId":"5678",`
-           `"param1":"param 1 value"`
-`}`
+   "id":"6d329d9b-201a-4188-a429-7e45d9a674a8",
+   "timestamp":1555401662153,
+   "integrationId":"47291122-e5bb-4865-a107-a68ec9957325",
+   "type":"Import",
+   "subtype":"push",
+   "data":"{
+           "email":"andrzej.wuda@xx.xx", 
+           "pushMessageId":"1234",
+           "mobileAppId":"5678",
+           "param1":"param 1 value"
+}`
 
 Response: HTTP status code
 
 Example payload that the API can accept:
 
-{"email":"test@test.xx","pushMessageId":"1234","mobileAppId":"5678","param1":"param 1 value"}
+`{"email":"test@test.xx","pushMessageId":"1234","mobileAppId":"5678","param1":"param 1 value"}`
 
 
 
@@ -178,20 +179,20 @@ Example payload that the API can accept:
 POST /integration/<INTEGRATION ID>/event?subtype=email
 Request body can contain any JSON object.  MessageId it's an ID of the prepared message. Example event that is sent to Kafka:
 
-`{`
+`{
 
-   `"id":"6d329d9b-201a-4188-a429-7e45d9a674a8",`
-   `"timestamp":1555401662153,`
-   `"integrationId":"47291122-e5bb-4865-a107-a68ec9957325",`
-   `"type":"Import",`
-   `"subtype":"email",`
-   `"data":"{`
-           `"email":"user@mapp.com", `
-           `"messageId":"2324333335", `
-           `"params":"value1"`
-            `}"`
+   "id":"6d329d9b-201a-4188-a429-7e45d9a674a8",
+   "timestamp":1555401662153,
+   "integrationId":"47291122-e5bb-4865-a107-a68ec9957325",
+   "type":"Import",
+   "subtype":"email",
+   "data":"{
+           "email":"user@mapp.com", 
+           "messageId":"2324333335", 
+           "params":"value1"
+            }"
 
-`}`
+}`
 
 Response: HTTP status code
 
@@ -200,44 +201,44 @@ Response: HTTP status code
 POST /integration/<INTEGRATION ID>/event?subtype=email
 Request body can contain any JSON object. MessageId it's an ID of the prepared message. Example event that is sent to Kafka:
 
-`{   `
+`{   
 
-  `"id":"6d329d9b-201a-4188-a429-7e45d9a674a8",`
-   `"timestamp":1555401662153,`
-   `"integrationId":"47291122-e5bb-4865-a107-a68ec9957325",`
-   `"type":"Import",`
-   `"subtype":"email",`
-   `"data":"{`
-           `"group":"12", `
-           `"messageId":"2324333335", `
-           `"params":"valsue1"`
-            `}",`
+  "id":"6d329d9b-201a-4188-a429-7e45d9a674a8",
+   "timestamp":1555401662153,
+   "integrationId":"47291122-e5bb-4865-a107-a68ec9957325",
+   "type":"Import",
+   "subtype":"email",
+   "data":"{
+           "group":"12", 
+           "messageId":"2324333335", 
+           "params":"valsue1"
+            }",
 
-`}`
+}`
 
 * Send a transactional email and store transaction (order) details in Transactional RD
 
 POST /integration/<INTEGRATION ID>/event?subtype=transaction
 Request body can contain any JSON object. MessageId it's an ID of the prepared message. Example event that is sent to Kafka:
 
-`{ `
-   `"id":"6d329d9b-201a-4188-a429-7e45d9a674a8",`
-   `"timestamp":1555401662153,`
-   `"integrationId":"47291122-e5bb-4865-a107-a68ec9957325",`
-   `"type":"Import",`
-   `"subtype":"transaction",`
-   `"data":"{`
-           `"email":"user@mapp.com",`
-           `"messageId":"2324333335",`
-           `"items":[{"sku":"JB-129","name":"Dungen-H","price":"15","qty_ordered":"1"}],`
-           `"group":"1200073880",`
-           `"orderId":"1012",`
-           `"timestamp": "2020-04-28T12:30:08.537Z",`
-           `"currency":"GBP"`
+`{ 
+   "id":"6d329d9b-201a-4188-a429-7e45d9a674a8",
+   "timestamp":1555401662153,
+   "integrationId":"47291122-e5bb-4865-a107-a68ec9957325",
+   "type":"Import",
+   "subtype":"transaction",
+   "data":"{
+           "email":"user@mapp.com",
+           "messageId":"2324333335",
+           "items":[{"sku":"JB-129","name":"Dungen-H","price":"15","qty_ordered":"1"}],
+           "group":"1200073880",
+           "orderId":"1012",
+           "timestamp": "2020-04-28T12:30:08.537Z",
+           "currency":"GBP"
 
-          `}",`
+          }",
 
-`}`
+}`
 
 
 
@@ -246,24 +247,24 @@ Request body can contain any JSON object. MessageId it's an ID of the prepared m
 POST /integration/<INTEGRATION ID>/event?subtype=transaction
 Request body can contain any JSON object. MessageId it's an ID of the prepared message. Example event that is sent to Kafka:
 
-`{ `
-   `"id":"6d329d9b-201a-4188-a429-7e45d9a674a8",`
-   `"timestamp":1555401662153,`
-   `"integrationId":"47291122-e5bb-4865-a107-a68ec9957325",`
-   `"type":"Import",`
-   `"subtype":"transaction",`
-   `"data":"{`
+`{ 
+   "id":"6d329d9b-201a-4188-a429-7e45d9a674a8",
+   "timestamp":1555401662153,
+   "integrationId":"47291122-e5bb-4865-a107-a68ec9957325",
+   "type":"Import",
+   "subtype":"transaction",
+   "data":"{
 
-           `"email":"user@mapp.com",`
-           `"items":[{"sku":"JB-129","name":"Dungen-H","price":"15","qty_ordered":"1"}],`
-           `"group":"1200073880",`
-           `"orderId":"1012",`
-           `"timestamp": "2020-04-28T12:30:08.537Z",`
-           `"currency":"GBP"`
+           "email":"user@mapp.com",
+           "items":[{"sku":"JB-129","name":"Dungen-H","price":"15","qty_ordered":"1"}],
+           "group":"1200073880",
+           "orderId":"1012",
+           "timestamp": "2020-04-28T12:30:08.537Z",
+           "currency":"GBP"
 
-          `}",`
+          }",
 
-`}`
+}`
 
 
 
@@ -272,7 +273,7 @@ Request body can contain any JSON object. MessageId it's an ID of the prepared m
 POST /integration/<INTEGRATION ID>/event?subtype=automation
 Request body can contain any JSON object. MessageId it's an ID of the prepared message. Example event that is sent to Kafka:
 
-{ 
+`{ 
    "id":"6d329d9b-201a-4188-a429-7e45d9a674a8",
    "timestamp":1555401662153,
    "integrationId":"47291122-e5bb-4865-a107-a68ec9957325",
@@ -285,4 +286,4 @@ Request body can contain any JSON object. MessageId it's an ID of the prepared m
 
     }",
 
-}
+}`
