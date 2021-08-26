@@ -18,7 +18,7 @@ Mapp Connect Endpoints
 
 Examples
 
-### PING
+## PING
 GET/<INTEGRATION ID>/ping
 For testing connectivity and authentication
 
