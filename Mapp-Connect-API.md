@@ -126,7 +126,7 @@ Response: HTTP status code
 POST /integration/<INTEGRATION ID>/event?subtype=sms
 Request body can contain any JSON object.  MessageId it's an ID of the prepared message. Either 'email', 'recipientMobileNumber' or 'recipientId' can be used as an identifier. Example event that is sent to Kafka:
 
-`{
+` {
    "id":"6d329d9b-201a-4188-a429-7e45d9a674a8",
    "timestamp":1555401662153,
    "integrationId":"47291122-e5bb-4865-a107-a68ec9957325",
@@ -137,7 +137,7 @@ Request body can contain any JSON object.  MessageId it's an ID of the prepared 
            "messageId":"2324333335", 
            "param1":"param 1 value"
  
-}`
+} `
 
 Response: HTTP status code
 
@@ -162,7 +162,7 @@ Request body can contain any JSON object, 'pushMessageId' is an ID of push messa
            "pushMessageId":"1234",
            "mobileAppId":"5678",
            "param1":"param 1 value"
-}`
+} `
 
 Response: HTTP status code
 
@@ -197,7 +197,8 @@ Response: HTTP status code
 POST /integration/<INTEGRATION ID>/event?subtype=email
 Request body can contain any JSON object. MessageId it's an ID of the prepared message. Example event that is sent to Kafka:
 
-`{  "id":"6d329d9b-201a-4188-a429-7e45d9a674a8",
+`{ 
+"id":"6d329d9b-201a-4188-a429-7e45d9a674a8",
    "timestamp":1555401662153,
    "integrationId":"47291122-e5bb-4865-a107-a68ec9957325",
    "type":"Import",
