@@ -115,11 +115,9 @@ Request body can contain any JSON object. Example event that is sent to Kafka:
            `"email":"user@mapp.com", `
            `"group":"2324333335", `
            `"delete":"true"`
-
 `}`
 
 Response: HTTP status code
-
 
 
 * Send prepared SMS message to a user with parameters 
@@ -165,7 +163,6 @@ Request body can contain any JSON object, 'pushMessageId' is an ID of push messa
            `"pushMessageId":"1234",`
            `"mobileAppId":"5678",`
            `"param1":"param 1 value"`
- 
 `}`
 
 Response: HTTP status code
@@ -192,7 +189,7 @@ Request body can contain any JSON object.  MessageId it's an ID of the prepared 
            `"email":"user@mapp.com", `
            `"messageId":"2324333335", `
            `"params":"value1"`
-            `}",`
+            `}"`
 
 `}`
 
