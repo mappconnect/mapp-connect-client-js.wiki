@@ -2,7 +2,7 @@
 API Keys
 Each integration will have a unique ID, this ID and random secret (if enabled) can be used to sign REST requests using HMAC Authentication. (https://en.wikipedia.org/wiki/Message_authentication_code)
 
-## Services
+# Services
 EU L3 cluster: https://jamie.g.shortest-route.com/charon/api/v1/ 
 
 US L3 cluster: https://jamie.a.shortest-route.com/charon/api/v1/
@@ -15,8 +15,7 @@ Mapp Connect Endpoints
 * PING
 * CONNECT
 * EVENT
-
-Examples
+# Examples
 
 ## PING
 GET/<INTEGRATION ID>/ping
@@ -71,9 +70,9 @@ Response: HTTP status code
 * transaction - stores order data in Transactional RD and if prepared message-id is included send the order email using a predefined structure
 * automation - sends 3rd party event to Engage and if there is automation (Whiteboard) set for this event name its triggered
 
-### Examples
+## Examples
 
-* Adding a user and subscribing to the group *
+### * Adding a user and subscribing to the group *
 
 POST /integration/<INTEGRATION ID>/event?subtype=user
 Request body can contain any JSON object. Example event that is sent to Kafka:
@@ -100,7 +99,7 @@ Response: HTTP status code
 
 ***
 
-* Removing a user 
+### * Removing a user 
 POST /integration/<INTEGRATION ID>/event?subtype=user
 FLAG: 'delete'
 
@@ -121,11 +120,31 @@ Request body can contain any JSON object. Example event that is sent to Kafka:
 
 Response: HTTP status code
 
+### *Unsubscribing to the group* 
+POST /integration/<INTEGRATION ID>/event?subtype=user
+FLAG: 'unsubscribe'
+
+Request body can contain any JSON object. Example event that is sent to Kafka:
+
+{ 
+   "id":"6d329d9b-201a-4188-a429-7e45d9a674a8",
+   "timestamp":1555401662153,
+   "integrationId":"47291122-e5bb-4865-a107-a68ec9957325",
+   "type":"Import",
+   "subtype":"user",
+   "data":"{
+           "email":"user@mapp.com", 
+           "group":"2324333335", 
+           "unsubscribe":"true"
+
+}
+
+Response: HTTP status code
 
 ***
 
 
-* Send prepared SMS message to a user with parameters 
+### Send prepared SMS message to a user with parameters 
 
 POST /integration/<INTEGRATION ID>/event?subtype=sms
 Request body can contain any JSON object.  MessageId it's an ID of the prepared message. Either 'email', 'recipientMobileNumber' or 'recipientId' can be used as an identifier. Example event that is sent to Kafka:
@@ -152,7 +171,7 @@ Example payload that the API can accept:
 ***
 
 
-* Send prepared Push message to a user with parameters 
+### Send prepared Push message to a user with parameters 
 
 POST /integration/<INTEGRATION ID>/event?subtype=push
 Request body can contain any JSON object, 'pushMessageId' is an ID of push message template (not the campaign), 'mobileAppId' refers to the app that should be used, 'email' is used as user identifier. Example event that is sent to Kafka:
@@ -180,7 +199,7 @@ Example payload that the API can accept:
 ***
 
 
-* Send a single message to a user with parameters 
+###  Send a single message to a user with parameters 
 
 POST /integration/<INTEGRATION ID>/event?subtype=email
 Request body can contain any JSON object.  MessageId it's an ID of the prepared message. Example event that is sent to Kafka:
@@ -204,7 +223,7 @@ Response: HTTP status code
 ***
 
 
-* Send a group message with parameters 
+###  Send a group message with parameters 
 
 POST /integration/<INTEGRATION ID>/event?subtype=email
 Request body can contain any JSON object. MessageId it's an ID of the prepared message. Example event that is sent to Kafka:
@@ -225,7 +244,7 @@ Request body can contain any JSON object. MessageId it's an ID of the prepared m
 ***
 
 
-* Send a transactional email and store transaction (order) details in Transactional RD
+###  Send a transactional email and store transaction (order) details in Transactional RD
 
 POST /integration/<INTEGRATION ID>/event?subtype=transaction
 Request body can contain any JSON object. MessageId it's an ID of the prepared message. Example event that is sent to Kafka:
@@ -253,7 +272,7 @@ Request body can contain any JSON object. MessageId it's an ID of the prepared m
 ***
 
 
-* Save transaction (order) details in Transactional RD without sending transactional email
+###  Save transaction (order) details in Transactional RD without sending transactional email
 
 POST /integration/<INTEGRATION ID>/event?subtype=transaction
 Request body can contain any JSON object. MessageId it's an ID of the prepared message. Example event that is sent to Kafka:
@@ -280,7 +299,7 @@ Request body can contain any JSON object. MessageId it's an ID of the prepared m
 ***
 
 
-* Trigger automation (Whiteboard plan)
+### Trigger automation (Whiteboard plan)
 
 POST /integration/<INTEGRATION ID>/event?subtype=automation
 Request body can contain any JSON object. MessageId it's an ID of the prepared message. Example event that is sent to Kafka:
