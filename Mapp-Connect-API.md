@@ -77,23 +77,22 @@ Response: HTTP status code
 POST /integration/<INTEGRATION ID>/event?subtype=user
 Request body can contain any JSON object. Example event that is sent to Kafka:
 
-` { 
-   "id":"6d329d9b-201a-4188-a429-7e45d9a674a8",
-   "timestamp":1555401662153,
-   "integrationId":"47291122-e5bb-4865-a107-a68ec9957325",
-   "type":"Import",
-   "subtype":"user",
-   "data":"{
-           "email":"user@mapp.com", 
-           "group":"2324333335", 
-           "params":"{
-                      "first":"firstval",
-                      "second":"secondval"   
-                     }"
+``{ ``
+   ``"id":"6d329d9b-201a-4188-a429-7e45d9a674a8",``
+   ``"timestamp":1555401662153,``
+   ``"integrationId":"47291122-e5bb-4865-a107-a68ec9957325",``
+   ``"type":"Import",``
+   ``"subtype":"user",``
+   ``"data":"{``
+           ``"email":"user@mapp.com", ``
+           ``"group":"2324333335", ``
+           ``"params":"{``
+                      ``"first":"firstval",``
+                      ``"second":"secondval"   ``
+                     ``}"``
 
-            }",
-
-} `
+            ``}",``
+``}``
 
 Response: HTTP status code
 
