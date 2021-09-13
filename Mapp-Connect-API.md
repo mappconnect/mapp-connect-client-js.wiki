@@ -56,7 +56,6 @@ Request body can contain any JSON object. Example event that is sent to Kafka:
    "integrationId":"47291122-e5bb-4865-a107-a68ec9957325",
    "type":"Import",
    "subtype":"xx",
-   "data":"{\n   \"params\":{\n      \"first\":\"firstval\",\n      \"second\":\"secondval\"\n   }\n}"
 } `
 
 Response: HTTP status code
@@ -83,15 +82,8 @@ Request body can contain any JSON object. Example event that is sent to Kafka:
    ``"integrationId":"47291122-e5bb-4865-a107-a68ec9957325",``
    ``"type":"Import",``
    ``"subtype":"user",``
-   ``"data":"{``
-           ``"email":"user@mapp.com", ``
-           ``"group":"2324333335", ``
-           ``"params":"{``
-                      ``"first":"firstval",``
-                      ``"second":"secondval"   ``
-                     ``}"``
-
-            ``}",``
+   ``"email":"user@mapp.com", ``
+    ``"group":"2324333335", ``
 ``}``
 
 Response: HTTP status code
@@ -110,11 +102,10 @@ Request body can contain any JSON object. Example event that is sent to Kafka:
    "integrationId":"47291122-e5bb-4865-a107-a68ec9957325",
    "type":"Import",
    "subtype":"user",
-   "data":"{
-           "email":"user@mapp.com", 
-           "group":"2324333335", 
-           "delete":"true"
-		   }
+    "email":"user@mapp.com", 
+    "group":"2324333335", 
+    "delete":"true"
+
 } `
 
 Response: HTTP status code
@@ -131,11 +122,9 @@ Request body can contain any JSON object. Example event that is sent to Kafka:
    "integrationId":"47291122-e5bb-4865-a107-a68ec9957325",
    "type":"Import",
    "subtype":"user",
-   "data":"{
-           "email":"user@mapp.com", 
-           "group":"2324333335", 
-           "unsubscribe":"true"
-
+   "email":"user@mapp.com", 
+   "group":"2324333335", 
+  "unsubscribe":"true"
 }
 
 Response: HTTP status code
@@ -154,11 +143,9 @@ Request body can contain any JSON object.  MessageId it's an ID of the prepared 
    "integrationId":"47291122-e5bb-4865-a107-a68ec9957325",
    "type":"Import",
    "subtype":"sms",
-   "data":"{
-           "recipientMobileNumber":"+48666777888", 
-           "messageId":"2324333335", 
-           "param1":"param 1 value"
- 
+   "recipientMobileNumber":"+48666777888", 
+   "messageId":"2324333335", 
+   "param1":"param 1 value"
 } `
 
 Response: HTTP status code
@@ -181,7 +168,6 @@ Request body can contain any JSON object, 'pushMessageId' is an ID of push messa
    "integrationId":"47291122-e5bb-4865-a107-a68ec9957325",
    "type":"Import",
    "subtype":"push",
-   "data":"{
            "email":"andrzej.wuda@xx.xx", 
            "pushMessageId":"1234",
            "mobileAppId":"5678",
@@ -209,11 +195,8 @@ Request body can contain any JSON object.  MessageId it's an ID of the prepared 
    "integrationId":"47291122-e5bb-4865-a107-a68ec9957325",
    "type":"Import",
    "subtype":"email",
-   "data":"{
            "email":"user@mapp.com", 
            "messageId":"2324333335", 
-           "params":"value1"
-            }"
 } `
 
 Response: HTTP status code
@@ -233,11 +216,10 @@ Request body can contain any JSON object. MessageId it's an ID of the prepared m
    "integrationId":"47291122-e5bb-4865-a107-a68ec9957325",
    "type":"Import",
    "subtype":"email",
-   "data":"{
-           "group":"12", 
-           "messageId":"2324333335", 
+   "group":"12", 
+    "messageId":"2324333335", 
            "params":"valsue1"
-            }",
+
 } `
 
 ***
@@ -254,17 +236,13 @@ Request body can contain any JSON object. MessageId it's an ID of the prepared m
    "integrationId":"47291122-e5bb-4865-a107-a68ec9957325",
    "type":"Import",
    "subtype":"transaction",
-   "data":"{
-           "email":"user@mapp.com",
+    "email":"user@mapp.com",
            "messageId":"2324333335",
            "items":[{"sku":"JB-129","name":"Dungen-H","price":"15","qty_ordered":"1"}],
            "group":"1200073880",
            "orderId":"1012",
            "timestamp": "2020-04-28T12:30:08.537Z",
            "currency":"GBP"
-
-          }",
-
 } `
 
 
@@ -282,16 +260,12 @@ Request body can contain any JSON object. MessageId it's an ID of the prepared m
    "integrationId":"47291122-e5bb-4865-a107-a68ec9957325",
    "type":"Import",
    "subtype":"transaction",
-   "data":"{
-
            "email":"user@mapp.com",
            "items":[{"sku":"JB-129","name":"Dungen-H","price":"15","qty_ordered":"1"}],
            "group":"1200073880",
            "orderId":"1012",
            "timestamp": "2020-04-28T12:30:08.537Z",
            "currency":"GBP"
-          }",
-
 } `
 
 
@@ -309,10 +283,7 @@ Request body can contain any JSON object. MessageId it's an ID of the prepared m
    "integrationId":"47291122-e5bb-4865-a107-a68ec9957325",
    "type":"Import",
    "subtype":"automation",
-   "data":"{
-           "email":"user@mapp.com", 
-           "external_event":"new_account",
-           "value1":"account_URL"
-
-    }",
+   "email":"user@mapp.com", 
+   "external_event":"new_account",
+   "value1":"account_URL"
 } `
